@@ -1,32 +1,38 @@
 package com.shapeblaster3d.game;
 
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.shapeblaster3d.game.screens.GameScreen;
+import com.shapeblaster3d.game.state.GameState;
+import com.shapeblaster3d.game.state.SaveManager;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
-public class ShapeBlasterGame extends ApplicationAdapter {
-    private SpriteBatch batch;
-    private Texture image;
+public class ShapeBlasterGame extends Game {
+
+    public BitmapFont font;
+    private GameState gameState;
+    private SaveManager saveManager;
 
     @Override
     public void create() {
-        batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+        font = new BitmapFont(Gdx.files.internal("lsans-15.fnt"));
+        font.getData().setScale(2.0f);
+
+        gameState = new GameState();
+        saveManager = new SaveManager();
+        saveManager.load(gameState);
+
+        setScreen(new GameScreen(this, font, gameState));
     }
 
     @Override
     public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
+        super.render();
     }
 
     @Override
     public void dispose() {
-        batch.dispose();
-        image.dispose();
+        if (getScreen() != null) getScreen().dispose();
+        if (font != null) font.dispose();
     }
 }

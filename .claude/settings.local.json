@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew html:dist)",
+      "Bash(./gradlew core:compileJava)",
+      "PowerShell(cd \"E:\\\\s\\\\s\\\\shapeblaster3d\"; $result = .\\\\gradlew core:compileJava --rerun-tasks 2>&1; Write-Output $result; Write-Output \"EXIT: $LASTEXITCODE\")",
+      "PowerShell(cd \"E:\\\\s\\\\s\\\\shapeblaster3d\"; $p = Start-Process -FilePath \".\\\\gradlew.bat\" -ArgumentList \"lwjgl3:compileJava\",\"--rerun-tasks\" -Wait -PassThru -NoNewWindow -RedirectStandardOutput \"co.txt\" -RedirectStandardError \"ce.txt\"; $o = Get-Content \"co.txt\" -Raw -ErrorAction SilentlyContinue; $e = Get-Content \"ce.txt\" -Raw -ErrorAction SilentlyContinue; \"STDOUT:`n$o`n\"; \"STDERR:`n$e`n\"; \"Exit: $\\($p.ExitCode\\)\")",
+      "PowerShell(cd \"E:\\\\s\\\\s\\\\shapeblaster3d\"; $p = Start-Process -FilePath \".\\\\gradlew.bat\" -ArgumentList \"lwjgl3:compileJava\",\"--rerun-tasks\" -Wait -PassThru -NoNewWindow -RedirectStandardOutput \"co.txt\" -RedirectStandardError \"ce.txt\"; $e = Get-Content \"ce.txt\" -Raw -ErrorAction SilentlyContinue; \"STDERR:`n$e\"; \"Exit: $\\($p.ExitCode\\)\")",
+      "PowerShell(cd \"E:\\\\s\\\\s\\\\shapeblaster3d\"; $p = Start-Process -FilePath \".\\\\gradlew.bat\" -ArgumentList \"lwjgl3:compileJava\",\"--rerun-tasks\" -Wait -PassThru -NoNewWindow -RedirectStandardOutput \"co.txt\" -RedirectStandardError \"ce.txt\"; $e = Get-Content \"ce.txt\" -Raw -ErrorAction SilentlyContinue; if \\($e\\) { \"ERRORS:`n$e\" } else { \"BUILD OK\" }; \"Exit: $\\($p.ExitCode\\)\")",
+      "PowerShell(cd \"E:\\\\s\\\\s\\\\shapeblaster3d\"; $p = Start-Process -FilePath \".\\\\gradlew.bat\" -ArgumentList \"lwjgl3:compileJava\",\"--rerun-tasks\" -Wait -PassThru -NoNewWindow -RedirectStandardOutput \"co.txt\" -RedirectStandardError \"ce.txt\"; $e = Get-Content \"ce.txt\" -Raw -ErrorAction SilentlyContinue; if \\($e -match \"error:\"\\) { $e } else { \"BUILD OK\" }; \"Exit: $\\($p.ExitCode\\)\")"
+    ]
+  }
+}
